@@ -9,6 +9,9 @@ detailed cross-skill contract changes.
 
 ### What's new
 
+- Opt-in `workflow.autoMerge` per PR base repository in shared configuration.
+  An eligible delivery can merge automatically after independent QA passes for
+  the current head. GitHub attempts use a server-enforced head check.
 - Optional, gitignored `.mstack/config.local.json` for personal orchestration
   settings. Explicit run instructions take precedence over local overrides,
   shared configuration and skill defaults, in that order.
@@ -20,6 +23,9 @@ detailed cross-skill contract changes.
 
 ### What to change in your project
 
+- To opt in, set the repository URL to `true` in
+  [`workflow.autoMerge`](skills/mstack-orchestrator/references/configuration.md#auto-merge-after-qa).
+  Other repositories continue to require merge approval by default.
 - No configuration migration is required. Existing shared settings continue to
   apply when there is no local override. No tracker schema, labels or fields change.
 - To use personal settings, add `/.mstack/config.local.json` to the root

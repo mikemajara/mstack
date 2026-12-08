@@ -197,8 +197,9 @@ their own closure operation.
 Workflow's [story completion](../../mstack-workflow/references/lifecycle.md#story-completion)
 determines when merge and closure may occur. The commands below perform an
 operation within the current request and project instructions after that
-contract passes. Orchestrator defaults to proposing merge after passing QA;
-having these commands does not include merge or closure in a run's scope.
+contract passes. The orchestrator's
+[delivery policy](../../mstack-orchestrator/SKILL.md#delivery-after-qa)
+determines when an orchestrated run may attempt merge.
 Use the repository's permitted merge method and honor GitHub's
 required checks and reviews.
 
@@ -216,6 +217,26 @@ an unexpected head. A queued or auto-merge request is pending until the PR state
 is `MERGED`; the read returns its merge commit identity and time. Workflow's
 [verification judgment](../../mstack-workflow/references/verification.md#judgment)
 governs changes to the tested commit and invalidated QA verdicts.
+
+For mstack auto-merge, read the base repository and current head from the PR
+host and use the [direct merge endpoint](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request).
+Pass the full tested SHA as `sha` so GitHub rejects a changed head at merge
+time. Use an identity and operation that honor repository rules without bypass.
+For example, where squash is the permitted method:
+
+```bash
+gh api --hostname "$host" --method PUT "repos/$repo/pulls/$pr/merge" \
+  -f "sha=$tested_commit" -f merge_method=squash
+gh pr view "$pr" --repo "$host/$repo" --json state,headRefOid,mergedAt,mergeCommit,url
+```
+
+Here `host`, `repo` (`OWNER/REPO`) and `pr` (number) identify the verified
+base repository and PR. Check the readback for `MERGED`, the tested
+`headRefOid` and the merge commit before recording delivery. A head mismatch
+requires fresh QA. If required checks, approvals or a required merge queue
+prevent direct merge, leave the story open and report the specific blocker.
+GitHub's deferred auto-merge and merge queue are outside this mstack operation
+because it must keep the merge bound to the tested head.
 
 When delivery closure is included in the request and the story is a GitHub
 issue, verify any automatic closure and close it explicitly if still open
