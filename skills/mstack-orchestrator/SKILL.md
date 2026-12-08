@@ -28,9 +28,9 @@ Follow workflow phase contracts for readiness, validation and transitions.
 Own selection, admission, dispatch, limits, role scope, waiting, cancellation,
 reconciliation and reporting. Execution mode does not weaken workflow gates.
 Start phase workers for existing stories within the current request and
-project instructions. Create new stories, merge PRs or close stories only when
-the request includes those actions. By default, stop work on each story at a
-PR that passed QA and propose merge; other stories in the run may continue.
+project instructions. Create or close stories only when the request includes
+those actions. For merge, follow [delivery after QA](#delivery-after-qa).
+Other stories in the run may continue while a PR awaits merge.
 
 Use [mstack-tracker](../mstack-tracker/SKILL.md) for work-record operations. Read the selected
 [workflow phase contract](../mstack-workflow/SKILL.md#phase-contracts) for prerequisites,
@@ -197,9 +197,8 @@ not pass the trial.
 6. Record validated results through tracker. Use workflow's
    [lifecycle](../mstack-workflow/references/lifecycle.md) for the next destination and
    [completion contract](../mstack-workflow/references/lifecycle.md#story-completion)
-   for delivery or non-delivery closure. Once QA passes, propose merge unless
-   the request includes merge; close only when the request also includes
-   closure and the applicable lifecycle conditions are satisfied. Continue
+   for delivery or non-delivery closure. After QA passes, apply
+   [delivery after QA](#delivery-after-qa). Continue
    only within the run's requested scope and remaining limits. Confirm that
    work stopped and reconcile its results before releasing its claim. Return
    [doing][status:doing] to [open][status:open] for an open story with available,
@@ -222,6 +221,44 @@ Release controller admission only after its checkpoint is recorded. Parallel
 phase workers require known workspace isolation and admission controls; worker
 parallelism does not permit concurrent tracker writes under the filesystem
 integration's single-writer rule.
+
+## Delivery after QA
+
+If the run is active and allowed to take delivery actions, propose merge after
+QA passes unless the request explicitly authorizes merge or the verified PR
+base repository has [auto-merge enabled](references/configuration.md#auto-merge-after-qa)
+for an in-scope delivery. A narrower request or a project restriction takes
+precedence over the repository setting.
+
+Before attempting auto-merge, require a full PASS recorded on the PR by an
+[independent QA actor](../mstack-workflow/SKILL.md#definitions) who did not
+implement the change. Verify the record against the current PR head, every
+acceptance criterion and all required QA checks under the
+[workflow verification contract](../mstack-workflow/references/verification.md#judgment).
+Missing, partial, failing or superseded QA blocks the attempt. A new head or
+a return to refinement requires fresh passing QA.
+
+Pause delivery and ask a human to resolve conflicting QA records or
+applicable project or run instructions that call for merging despite this
+requirement. Include the
+conflict and the PR link. Human input resolves the conflict. Auto-merge still
+requires a full independent PASS. If the PR has code merge conflicts, pause
+and ask a human how to proceed. Do not resolve the conflicts or rebase the
+branch as part of auto-merge. Resume only once the PR is conflict-free and
+the current head has a valid full PASS.
+
+Use the PR host's merge operation with the tested head as a server-enforced
+precondition. Honor required checks, reviews, branch protection and closure
+scope. If the host cannot enforce the tested-head condition through execution,
+leave delivery pending. Do not schedule a merge that could later use a different
+head. If the merge is refused, leave the story open and report the reason.
+After a head mismatch, obtain a fresh passing verdict before attempting again.
+If the outcome is uncertain, reconcile the PR state before retrying.
+
+Confirm the tested change was merged by reading the PR back through the host.
+Close the story only if closure is included in the request and all applicable
+[story completion](../mstack-workflow/references/lifecycle.md#story-completion)
+conditions are satisfied.
 
 ## Stopping and reconciliation
 

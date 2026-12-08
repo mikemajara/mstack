@@ -1,0 +1,7 @@
+{
+  "workflow": {
+    "autoMerge": {
+      "https://github.com/mikemajara/mstack": true
+    }
+  }
+}

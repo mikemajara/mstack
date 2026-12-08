@@ -37,8 +37,9 @@ without passing QA does not satisfy completion.
 
 Until merge is confirmed, the story remains in [QA][phase:qa]. Apply the missing
 input and blocked-work rules below when the merge cannot proceed. Merge and
-closure must be within the current request and project instructions;
-orchestrator defaults to proposing merge after passing QA.
+closure must be within the current request and project instructions. The
+orchestrator's [delivery policy](../../mstack-orchestrator/SKILL.md#delivery-after-qa)
+defines when it proposes merge and when it may attempt merge after passing QA.
 
 A decision not to proceed closes the story without delivery, with the reason
 recorded; a duplicate also links to the original story. These dispositions do

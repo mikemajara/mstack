@@ -75,8 +75,7 @@ all implementation exit conditions pass and an independent QA actor is assigned.
 the PR. Delivery completion requires merge followed by confirmed story closure under
 [story completion](references/lifecycle.md#story-completion). A tracker field
 alone does not establish completion. The lifecycle defines the delivery
-sequence; the current request determines whether the actor performs merge and
-closure. Orchestrator defaults to proposing merge after QA passes.
+sequence and links to the orchestrator's post-QA delivery policy.
 
 ## Definitions
 

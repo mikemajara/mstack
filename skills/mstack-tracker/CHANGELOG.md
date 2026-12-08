@@ -18,7 +18,16 @@ version.
 - **Tracker:** Shared selection and record operations do not change. The skill
   explicitly excludes `tracker` from the local execution override.
 
+- **Orchestrator:** Adds shared, per-repository auto-merge after independent QA
+  passes on the current PR head. Defaults to a merge proposal.
+- **Workflow:** Keeps the QA and completion gates for automatic delivery.
+- **Tracker:** Documents a GitHub direct merge operation guarded by the tested
+  head SHA and confirmed by a fresh PR read.
+
 ### Impact on tracker
+
++- For mstack auto-merge on GitHub, use the direct SHA-guarded merge operation
+  and confirm the tested change merged before recording delivery.
 
 - No adaptation needed to tracker selection, schema, labels, fields or record
   operations. Continue resolving the tracker from the current request or shared

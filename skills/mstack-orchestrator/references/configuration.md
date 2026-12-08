@@ -61,6 +61,7 @@ into shared configuration.
 | Model fallback order | Only the configured candidate order; a single model has no fallback. |
 | Deadline behavior | `drain`: no new dispatches; admitted workers may finish. |
 | Issue tracker | `filesystem` when no issue tracker is selected; see tracker. |
+| Auto-merge after QA | Off for each repository unless enabled in shared configuration. |
 
 `medium` is available for role overrides or explicitly configured fallback
 candidates. High/medium/low are configurable selection tiers; the same model
@@ -119,6 +120,44 @@ anew and starts its own elapsed-time limit under the session contract. That
 fresh start does not release an active worker, clear a halt or authorize new
 work before required recovery-only reconciliation. A local file edit is not a
 continuation mechanism for an ended controller.
+
+## Auto-merge after QA
+
+Set `workflow.autoMerge` in the shared `.mstack/config.json` to opt in
+per delivery repository:
+
+```json
+{
+  "workflow": {
+    "autoMerge": {
+      "https://github.com/example/app": true,
+      "https://github.com/example/docs": false
+    }
+  }
+}
+```
+
+The map is optional. Its keys are canonical repository web URLs as reported
+by the PR host, with no trailing slash, `.git` suffix, query or fragment.
+Values must be JSON booleans. Reject malformed keys, duplicate repository
+identities and non-boolean values as invalid configuration. An absent map,
+missing repository entry or `false` preserves the usual merge proposal.
+There is no wildcard or project-wide default.
+
+Resolve the key from the PR's verified **base repository** through the PR
+host. Use the host and canonical repository name, including for PRs from
+forks. The issue tracker, checkout remote and PR source repository do not
+select the policy. If the base repository cannot be verified, hold delivery
+and report the missing information.
+
+A matching `true` authorizes the controller to attempt merge without a separate
+merge request when delivery is in scope and a full independent QA PASS applies
+to the current PR head. Conflicting QA evidence, instructions to bypass the
+gate or code merge conflicts require human input under the
+[post-QA conditions](../SKILL.md#delivery-after-qa). A request limited to an
+earlier phase or prohibiting merge takes precedence. Closure follows the
+current request and the workflow completion contract. Personal overrides
+cannot set this policy.
 
 ## Configuration shape
 
