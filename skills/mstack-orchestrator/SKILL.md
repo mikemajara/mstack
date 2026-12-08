@@ -230,11 +230,22 @@ base repository has [auto-merge enabled](references/configuration.md#auto-merge-
 for an in-scope delivery. A narrower request or a project restriction takes
 precedence over the repository setting.
 
-Before attempting auto-merge, read the current PR head and verify that the
-latest applicable independent QA verdict passes for that exact commit under
-the [workflow verification contract](../mstack-workflow/references/verification.md#judgment).
-Missing, failing or superseded evidence blocks the attempt. A new head or a
-return to refinement requires fresh passing QA.
+Before attempting auto-merge, require a full PASS recorded on the PR by an
+[independent QA actor](../mstack-workflow/SKILL.md#definitions) who did not
+implement the change. Verify the record against the current PR head, every
+acceptance criterion and all required QA checks under the
+[workflow verification contract](../mstack-workflow/references/verification.md#judgment).
+Missing, partial, failing or superseded QA blocks the attempt. A new head or
+a return to refinement requires fresh passing QA.
+
+Pause delivery and ask a human to resolve conflicting QA records or
+applicable project or run instructions that call for merging despite this
+requirement. Include the
+conflict and the PR link. Human input resolves the conflict. Auto-merge still
+requires a full independent PASS. If the PR has code merge conflicts, pause
+and ask a human how to proceed. Do not resolve the conflicts or rebase the
+branch as part of auto-merge. Resume only once the PR is conflict-free and
+the current head has a valid full PASS.
 
 Use the PR host's merge operation with the tested head as a server-enforced
 precondition. Honor required checks, reviews, branch protection and closure

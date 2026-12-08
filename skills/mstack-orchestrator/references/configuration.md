@@ -151,11 +151,13 @@ select the policy. If the base repository cannot be verified, hold delivery
 and report the missing information.
 
 A matching `true` authorizes the controller to attempt merge without a separate
-merge request when the current request permits delivery through merge and
-the [post-QA conditions](../SKILL.md#delivery-after-qa) hold. A request
-limited to an earlier phase or prohibiting merge takes precedence. Closure
-still follows the current request and the workflow completion contract.
-Personal overrides cannot set this policy.
+merge request when delivery is in scope and a full independent QA PASS applies
+to the current PR head. Conflicting QA evidence, instructions to bypass the
+gate or code merge conflicts require human input under the
+[post-QA conditions](../SKILL.md#delivery-after-qa). A request limited to an
+earlier phase or prohibiting merge takes precedence. Closure follows the
+current request and the workflow completion contract. Personal overrides
+cannot set this policy.
 
 ## Configuration shape
 

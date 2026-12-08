@@ -218,8 +218,13 @@ is `MERGED`; the read returns its merge commit identity and time. Workflow's
 [verification judgment](../../mstack-workflow/references/verification.md#judgment)
 governs changes to the tested commit and invalidated QA verdicts.
 
-For mstack auto-merge, read the base repository and current head from the PR
-host and use the [direct merge endpoint](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request).
+For mstack auto-merge, read the base repository, current head and mergeability
+from the PR host. In GitHub CLI, `gh pr view` can report `headRefOid` and
+`mergeable`. If mergeability is `CONFLICTING`, pause and ask a human under the
+[delivery policy](../../mstack-orchestrator/SKILL.md#delivery-after-qa). If
+mergeability is `UNKNOWN`, recheck and leave delivery pending if it remains
+unknown. For an eligible PR use the
+[direct merge endpoint](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request).
 Pass the full tested SHA as `sha` so GitHub rejects a changed head at merge
 time. Use an identity and operation that honor repository rules without bypass.
 For example, where squash is the permitted method:
@@ -235,6 +240,8 @@ base repository and PR. Check the readback for `MERGED`, the tested
 `headRefOid` and the merge commit before recording delivery. A head mismatch
 requires fresh QA. If required checks, approvals or a required merge queue
 prevent direct merge, leave the story open and report the specific blocker.
+If GitHub refuses the merge, recheck mergeability so any newly detected code
+conflicts receive the same human handoff.
 GitHub's deferred auto-merge and merge queue are outside this mstack operation
 because it must keep the merge bound to the tested head.
 
