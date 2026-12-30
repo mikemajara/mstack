@@ -2,7 +2,8 @@
 
 Use when the resolved agent harness is `fx` and the selected execution surface
 can invoke and observe the `fx` CLI. This maps the native fx command-line
-interface (`fx ask`), not libfx, ACP, or fx native subagents. Native subagent
+interface (`fx ask`), not libfx, ACP, or fx native subagents. For an existing
+interactive fx pane, use [supervised Rex input](rex.md#existing-interactive-panes). Native subagent
 delegation is deferred to a separate mapping. Follow the parent
 [execution contract](../SKILL.md) and [configuration](configuration.md);
 workflow owns phase requirements and tracker owns work records.
@@ -32,7 +33,7 @@ it.
 A one-shot launch can use:
 
 ```bash
-fx ask --json --no-save --model "$model" --effort "$effort" "$mandate"
+fx ask --json --no-save --model "$model" --effort "$effort" -- "$mandate"
 ```
 
 Omit `--effort` when not configured or supported. Use `--no-save` for a

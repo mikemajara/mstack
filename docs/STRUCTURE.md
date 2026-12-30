@@ -52,6 +52,7 @@ skills/
     CHANGELOG.md         # Stack-wide release changes and orchestrator impact
     references/
       configuration.md    # Shared config, local execution overrides and tracker selector
+      rex.md              # Rex pane targeting, worker launch and recovery
       herdr.md            # Herdr operation mapping and capability limitations
       cursor-cloud.md     # Cursor Cloud API agent/run mapping
       cursor-subagents.md # Native Cursor session delegation
@@ -91,8 +92,8 @@ role scope; workflow supplies validation standards for every actor.
 Tracker defines missing-access and partial-operation handling; orchestrator
 defines capability checks and execution controls. The shared release and
 installed sibling layout are defined in `AGENTS.md` and `README.md`; runtime
-pairing and autonomous-session reliability still need evaluation. Herdr is the
-v1 runtime; Cursor Cloud/native subagents are deferred and cmux is excluded.
+pairing and autonomous-session reliability still need evaluation. Rex and Herdr
+are supported runtimes; Cursor Cloud/native subagents are deferred and cmux is excluded.
 
 Current review context and unresolved design questions live in
 [MEMORY.md](../MEMORY.md).

@@ -5,9 +5,15 @@ is new, what you must change in your project, and what happens to stories
 already in flight. The per-skill `CHANGELOG.md` files under `skills/` hold the
 detailed cross-skill contract changes.
 
-## Unreleased
+## 0.3.0
+
+Minor release: Rex pane orchestration and the optional configuration and
+delivery settings below are compatible additions.
 
 ### What's new
+
+- Coordinate agents in [Rex panes](skills/mstack-orchestrator/references/rex.md)
+  without Herdr. Target existing agents explicitly or open separate workers.
 
 - Opt-in `workflow.autoMerge` per PR base repository in shared configuration.
   An eligible delivery can merge automatically after a full independent QA PASS
@@ -23,6 +29,11 @@ detailed cross-skill contract changes.
   not silently reconfigure an active controller session.
 
 ### What to change in your project
+
+- Refresh all three skills together from the same revision and verify `0.3.0`
+  in each `SKILL.md`. Start a fresh controller after active work is reconciled.
+  Ask for Rex directly or set `execution.runtime` to `rex` and replace Herdr
+  targets with the intended Rex session. Existing Herdr users need no changes.
 
 - To opt in, set the repository URL to `true` in
   [`workflow.autoMerge`](skills/mstack-orchestrator/references/configuration.md#auto-merge-after-qa).
@@ -48,9 +59,7 @@ detailed cross-skill contract changes.
   explicit reconciliation under the session contract.
 
 These are skill configuration semantics, not an executable configuration loader.
-Runtime support is unchanged; local overrides do not enable deferred runtimes,
-subagents or concurrent controllers. The shared skill version remains `0.2.0`
-pending a release decision.
+Local overrides do not enable deferred runtimes, subagents or concurrent controllers.
 
 ## 0.2.0
 
