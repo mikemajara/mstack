@@ -161,6 +161,29 @@ cannot set this policy.
 
 ## Configuration shape
 
+For [Rex panes](rex.md), a shared or local example is:
+
+```json
+{
+  "execution": {
+    "runtime": "rex",
+    "runtimeOptions": { "session": "my-project" },
+    "harness": "fx",
+    "delegation": "agent"
+  },
+  "models": { "fx": { "high": ["HIGH_MODEL_ID"], "low": ["LOW_MODEL_ID"] } }
+}
+```
+
+Replace the session and model placeholders. Omit the session for a verified
+current Rex context. An explicit request to orchestrate specific Rex panes
+selects Rex for those assignments after role resolution, not just for the
+`execution` default. Discard inherited Herdr targets and exclude candidates
+that contradict that request. Keep compatible harness and model selections;
+ask for missing choices rather than assuming a different client or account.
+
+For projects using Herdr:
+
 ```json
 {
   "execution": {
@@ -215,13 +238,13 @@ actual executable/API operations. Naming a harness does not install it or
 provide an operation mapping. Account access follows the harness's configured
 authentication; a model ID does not transfer subscription access between clients.
 
-For mstack 0.2.0, `execution.delegation` must be `agent`. Native Cursor
-subagents are deferred and unsupported. The fx mapping covers the `fx ask` CLI
-only; fx subagents are also unsupported.
+`execution.delegation` must be `agent`. Native Cursor
+subagents are deferred and unsupported. Use `fx ask` for new fx workers. Rex also
+supports supervised input to a verified existing fx prompt, not fx subagents.
 
 `execution.runtimeOptions` holds target settings owned by the runtime reference.
-In mstack 0.2.0, supported runtime targets are Herdr's `session` or `machine`
-options. Resolve these before dispatch; do not pass arbitrary keys as CLI flags
+Rex accepts only `session` (a nonempty session name or ID). Herdr accepts
+`session` or `machine`. Resolve these before dispatch; do not pass arbitrary keys as CLI flags
 or mix one runtime's target settings into another's operation.
 When an override changes runtime, replace its `runtimeOptions` with settings
 for that runtime, or an empty object if none are supplied. Inherit and merge

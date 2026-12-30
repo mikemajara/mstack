@@ -4,7 +4,7 @@ mstack helps people and coding agents move software work from a request to a
 merged, verified change. Each phase states what must be true before work
 enters it and what must be shown before it leaves.
 
-**Status:** draft skills, version 0.2.0. Live runtime and Notion behavior are
+**Status:** draft skills, version 0.3.0. Live runtime and Notion behavior are
 not yet validated; see each skill's `CHANGELOG.md` for known limits.
 
 ![The mstack workflow, tracker and orchestrator abstractions](docs/mstack-architecture.jpeg)
@@ -61,8 +61,9 @@ never relax a gate.
    under `.mstack/issues/`. Each story has one canonical record; an
    unavailable tracker never switches storage automatically.
 4. To coordinate agents, add [`.mstack/config.json`](skills/mstack-orchestrator/references/configuration.md).
-   Herdr is the supported runtime; a single agent in the current session also
-   works.
+   For [Rex panes](skills/mstack-orchestrator/references/rex.md), request Rex
+   directly or set `execution.runtime` to `rex`. Herdr is not required.
+   Existing Herdr settings and single-agent sessions remain supported.
 5. Optionally put personal execution preferences in gitignored
    `.mstack/config.local.json`. Workflow and tracker settings stay shared.
    Orchestration precedence is explicit run instructions, local overrides,
@@ -83,6 +84,10 @@ Target projects use this layout; create files only as needed:
 ```
 
 Try prompts like:
+
+> Use mstack-orchestrator in this Rex session. Start separate panes for
+> stories 12 and 15 with the configured models and separate worktrees.
+> Keep my focus here and tell me which pane owns each story.
 
 > Use mstack-workflow to refine this request. Identify the acceptance criteria
 > and what must be true before implementation can start: [describe the change]

@@ -5,6 +5,13 @@ Current continuity for developing mstack. Repository rules live in
 product behavior in the [draft skills](skills/). Keep only context that helps
 the next development decision.
 
+## Rex pane orchestration — 2026-12-30
+
+- Prioritize [Rex](skills/mstack-orchestrator/references/rex.md) for pane requests;
+  preserve configured Herdr projects. Rex 1.0.1 lacks `send --submit`; check
+  installed help rather than relying on newer web examples. Live harness
+  handoff, recovery and independent QA still need a supervised trial.
+
 ## QA hardening draft — 2026-10-31
 
 - Draft on local branch `draft/qa-hardening`, not pushed or installed. Adds a fix reproduction (base fails, head passes, or a justified substitute) and one QA scope and regression check, owned in mstack's own wording. Proposed as `0.2.0`; new required gates would be "major" under the bump rules, so the version is open for the user to confirm.
@@ -180,7 +187,7 @@ the next development decision.
   sessions.
 - Cross-cutting data-migration requirements.
 - **Reliability evaluation story:** Create a follow-up story for supervised
-  Herdr runs that evaluates autonomous continuation, worker reconciliation,
+  Rex runs that evaluates autonomous continuation, worker reconciliation,
   session checkpoints and fresh-session decisions. Retain logs/evidence and
   decide the reliability pass criteria in that story; no live trial has run.
 - **Project setup and feedback intake:** The Skills CLI install path is

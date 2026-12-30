@@ -4,9 +4,15 @@ Each entry describes the mstack release across all three skills and its effect
 on orchestrator. The `version` in this skill's frontmatter is the shared mstack
 version.
 
-## Unreleased
+## 0.3.0
+
+Minor release: Rex pane orchestration and the optional configuration and
+delivery settings below are compatible additions.
 
 ### Stack changes
+
+- **Orchestrator:** Adds Rex pane targeting, supervised agent input and
+  one-shot launches. **Workflow** and **tracker** have no Rex-specific changes.
 
 - **Orchestrator:** Adds optional, gitignored `.mstack/config.local.json` for
   execution settings. Precedence is explicit run instructions, local overrides,
@@ -26,18 +32,21 @@ version.
 
 ### Impact on orchestrator
 
-+- Resolve auto-merge from the PR's verified base repository for each delivery.
+- For Rex requests, resolve pane identities and use the Rex mapping instead
+  of Herdr. No change is required for existing Herdr projects. Workflow gates
+  and tracker selection require no adaptation for Rex.
+
+- Resolve auto-merge from the PR's verified base repository for each delivery.
   Require an active run, in-scope delivery and passing independent QA for the
   current head before attempting it.
 
 - Adapt configuration resolution to read and validate the optional local layer
   before dispatch, without changing shared project configuration. Existing
   settings behave as before when the local file is absent.
-- No runtime-support, controller-admission or tracker-locking change. Active
+- No controller-admission or tracker-locking change. Active
   sessions keep their resolved settings; later fresh sessions retain the existing
   recovery and checkpoint rules. No story or QA-evidence migration is needed.
-- Unreleased addition; the shared version remains `0.2.0` pending a release
-  decision. This is a skill contract, not an executable configuration loader.
+- These are skill contracts, not an executable configuration loader.
 
 ## 0.2.0
 

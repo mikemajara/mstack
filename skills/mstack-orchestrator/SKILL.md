@@ -1,7 +1,7 @@
 ---
 name: mstack-orchestrator
-version: 0.2.0
-description: Coordinate existing stories through workflow phases by assigning workers, reconciling results and observing run scope and limits. Use when asked to orchestrate stories, including unattended runs.
+version: 0.3.0
+description: Coordinate existing stories through workflow phases by assigning workers, reconciling results and observing run scope and limits. Use when asked to orchestrate stories, coordinate agents across Rex panes or tabs, or manage unattended runs.
 ---
 
 # mstack-orchestrator
@@ -17,9 +17,8 @@ preserving their names and layout. Orchestration requires workflow and tracker;
 if either linked contract is missing, stop the affected operation and report
 the incomplete installation rather than substituting another version.
 
-Validation pending: no live Herdr trial has validated worker-termination
-observation and reconciliation. This does not block the documented v1 runtime
-mapping. Apply the uncertainty policy below: if a worker's outcome cannot be
+Validation pending: live agent termination and recovery have not been
+validated across runtimes. Apply the uncertainty policy below: if a worker's outcome cannot be
 confirmed, retain its ownership and do not dispatch replacement work until
 reconciliation. Integration references state their concrete stop and
 observation limits; future trials should verify them on selected pairings.
@@ -69,11 +68,16 @@ runtime. Runtime/harness launch settings apply when starting workers. If this
 actor implements the change, hand QA to a different actor; a lone implementer
 can proceed to the QA handoff but cannot supply its independent verdict.
 
-For mstack 0.2.0, Herdr is the supported execution runtime. Cursor Cloud and
+For Rex requests, read [Rex pane orchestration](references/rex.md) first.
+“Use Rex” selects `rex` for the requested workers even over older Herdr
+settings. For “orchestrate these panes” in a verified Rex session, use Rex
+for those panes. Do not require Herdr, switch runtimes on failure or silently
+substitute native subagents. If the target is unclear, inspect before asking.
+Keep Herdr available for projects that select it. Cursor Cloud and
 native Cursor subagents are deferred and unsupported; cmux is not included.
 Agent harness means the client running the agent, such as `agent-cursor`,
 `codex` or `fx`. Model tiers are project-configurable selections within those
-harnesses. Herdr's documented capabilities and harness mappings constrain
+harnesses. The selected runtime's capabilities and harness mappings constrain
 which combinations can be used.
 
 An integration declares supported combinations and maps the following
@@ -305,11 +309,12 @@ complete. Use workflow and tracker contracts for recorded facts.
 
 | Runtime/context | Reference or limitation |
 | --- | --- |
+| Rex | [Pane targeting, launch and recovery](references/rex.md) |
 | Herdr | [Execution mapping](references/herdr.md), including current capability limits |
 | fx CLI | [Native CLI harness mapping](references/fx.md); use through a supported runtime |
 
 Cursor Cloud and native Cursor subagents have research references, but are not
-supported in mstack 0.2.0. Do not select them for a run. cmux is not part of
+supported in this release. Do not select them for a run. cmux is not part of
 this release.
 
 Integration helpers, when needed, belong under `scripts/<integration>/` within

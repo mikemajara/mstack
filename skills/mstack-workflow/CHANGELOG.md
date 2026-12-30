@@ -4,9 +4,15 @@ Each entry describes the mstack release across all three skills and its effect
 on workflow. The `version` in this skill's frontmatter is the shared mstack
 version.
 
-## Unreleased
+## 0.3.0
+
+Minor release: Rex pane orchestration and the optional configuration and
+delivery settings below are compatible additions.
 
 ### Stack changes
+
+- **Orchestrator:** Adds Rex pane targeting, supervised agent input and
+  one-shot launches. **Workflow** and **tracker** have no Rex-specific changes.
 
 - **Orchestrator:** Adds optional, gitignored `.mstack/config.local.json` for
   execution settings. Precedence is explicit run instructions, local overrides,
@@ -26,14 +32,16 @@ version.
 
 ### Impact on workflow
 
-+- The completion contract links to the orchestrator's post-QA delivery policy.
+- No workflow adaptation is needed for Rex or the tracker merge operation.
+  Keep independent QA and verify delivery regardless of the runtime.
+
+- The completion contract links to the orchestrator's post-QA delivery policy.
 
 - No adaptation needed to phase gates, verification, independence or completion
   requirements. They remain shared and apply regardless of execution preferences.
 - Existing story specifications and QA verdicts need no migration or revalidation
   solely for this addition. Controller-session and tracker-write rules are unchanged.
-- Unreleased addition; the shared version remains `0.2.0` pending a release
-  decision. This is a skill contract, not an executable configuration loader.
+- These are skill contracts, not an executable configuration loader.
 
 ## 0.2.0
 
